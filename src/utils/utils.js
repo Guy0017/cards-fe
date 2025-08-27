@@ -23,7 +23,26 @@ function createDeck(playingCards) {
       deck.push(card);
     }
   }
-  playingCards.current = deck;
+
+  const shuffledDeck = shuffle(deck);
+
+  playingCards.current = shuffledDeck;
+}
+
+function shuffle(deck) {
+  const copyDeck = [...deck];
+  const shuffledDeck = [];
+
+  while (copyDeck.length > 0) {
+    const max = copyDeck.length - 1;
+    const min = 0;
+    const randomIndex = Math.floor(Math.random() * (max - min) + min);
+
+    const randomCard = copyDeck.splice(randomIndex, 1)[0];
+    shuffledDeck.push(randomCard);
+  }
+
+  return shuffledDeck;
 }
 
 export default createDeck;
